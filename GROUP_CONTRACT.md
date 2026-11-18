@@ -6,8 +6,8 @@ Complete this file in the first week, commit it, and do not delete the headings.
 
 ## 1. Group and members
 
-- Group ID: <for example G07>
-- Member 1: <full name>, <matric number>, <role for the first two weeks>
+- Group ID: G05
+- Member 1: Tey Xin Yi, A24CS0201, <role for the first two weeks>
 - Member 2: <full name>, <matric number>, <role for the first two weeks>
 - Member 3: <full name>, <matric number>, <role for the first two weeks>
 - Member 4: <full name>, <matric number>, <role for the first two weeks>
@@ -48,7 +48,7 @@ every member signs the log and this contract.
 
 ## 8. Signatures
 
-- Signed: <full name>, <matric number>, <date>
+- Signed: Tey Xin Yi, A24CS0201, 18 Nov 2026
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>
