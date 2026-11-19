@@ -67,12 +67,16 @@ flowchart TD
 
 ## 3. Hand trace
 
-*Trace the first six rows of YOUR data/variants.csv (v1 to v6) with YOUR thresholds, then two more rows of
-your choice that reach rules 3 to 6. Do it by hand BEFORE you run your code, then compare with your code.*
+*Trace the first six rows of YOUR data/variants.csv (v1 to v6) with YOUR thresholds, then two more rows of your choice that reach rules 3 to 6. Do it by hand BEFORE you run your code, then compare with your code.*
 
 | Variant | Gene | Depth | Quality | Impact | Rule that fires | Decision | Reason |
 |---|---|---|---|---|---|---|---|
-| v1 | | | | | | | |
+| v1 |ATM |9 |90 |modifier |Rule 1 |Exclude |depth 9 < min_depth 12 |
+| v2 |KRAS |10 |90 |high |Rule 1 |Exclude |depth 10 < min_depth 12 |
+| v3 |ATM |11 |90 |moderate |Rule 1 |Exclude |depth 11 < min_depth 12 |
+| v4 |PTEN |30 |79 |high |Rule 2 |Exclude |quality 79 < min_quality 80 |
+| v5 | | | | | | | |
+| v6 | | | | | | | |
 
 ## 4. Test plan
 
