@@ -16,6 +16,7 @@ CSV_COLUMNS = [
     "variant", "gene", "chrom", "pos", "depth", "quality", "impact", "decision", "reason",
 ]
 CLI_ARGUMENTS = 3
+DECIMALS = 1
 
 
 def load_variants(path) -> list[dict]:
@@ -80,18 +81,32 @@ def triage(rows: list[dict], params: dict) -> list[dict]:
         results.append({**row, "decision": decision, "reason": reason})
     return results
 
-
 def decision_counts(results: list[dict]) -> dict[str, int]:
     """Number of results per decision; keys are always prioritize, review, exclude (in order)."""
-    raise NotImplementedError("TODO: implement decision_counts")
+    counts={"prioritize": 0, "review": 0, "exclude": 0}
 
+    for row in results:
+        decision = row["decision"].strip().lower()
+        if decision in counts:
+            counts[decision] += 1
+
+    return counts
 
 def impact_counts(results: list[dict]) -> dict[str, int]:
     """Impact counts over variants that were NOT excluded.
-
     Keys are always high, moderate, low, modifier (in that order), zeros included.
     """
-    raise NotImplementedError("TODO: implement impact_counts")
+    counts = {"high": 0, "moderate": 0, "low": 0, "modifier": 0}
+
+    for row in results:
+        if row["decision"].strip().lower() == "exclude":
+            continue
+
+        impact = row["impact"].strip().lower()
+        if impact in counts:
+            counts[impact] += 1
+
+    return counts
 
 
 def gene_summary(results: list[dict]) -> dict[str, dict]:
@@ -100,7 +115,35 @@ def gene_summary(results: list[dict]) -> dict[str, dict]:
     Each value is {"total": n, "prioritize": a, "review": b, "exclude": c, "mean_depth": d}
     where mean_depth is the mean depth of ALL the gene's variants, rounded to 1 decimal.
     """
-    raise NotImplementedError("TODO: implement gene_summary")
+    if not results:
+        return {}
+    grouped = {}
+    for row in results:
+        gene = row["gene"].strip().upper()
+        decision = row["decision"].strip().lower()
+        depth = int(row["depth"])
+        if gene not in grouped:
+            grouped[gene] = {"total": 0, "prioritize": 0, "review": 0, "exclude": 0, "depth_sum": 0}
+        grouped[gene]["total"] += 1
+        grouped[gene]["depth_sum"] += depth
+        if decision in DECISIONS:
+            grouped[gene][decision] += 1
+
+    summary = {}
+    for gene in sorted(grouped.keys()):
+
+        stats = grouped[gene]
+        mean_depth = round(stats["depth_sum"] / stats["total"], DECIMALS)
+        summary[gene] = {
+            "total": stats["total"],
+            "prioritize": stats["prioritize"],
+            "review": stats["review"],
+            "exclude": stats["exclude"],
+            "mean_depth": mean_depth}
+    return summary
+
+
+
 
 
 def rank_variants(results: list[dict], k: int) -> list[dict]:

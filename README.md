@@ -49,7 +49,10 @@ They are read at run time and passed to the functions; they are not typed into t
 
 | Member | Main contributions | Commits |
 |---|---|---|
-| <name> | <files or functions> | <number> |
+| Lim Hui Zhen | <files or functions> | <number> |
+| Tey Xin Yi | <files or functions> | <number> |
+| Tan Hui Shan | <files or functions> | <number> |
+| Nur Syafiqah | <files or functions> | <number> |
 
 ## AI use
 
