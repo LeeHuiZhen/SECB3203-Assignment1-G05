@@ -3,22 +3,67 @@
 Write this BEFORE you write the code, then keep it up to date. It is marked by the lecturer.
 Use your own words, your own thresholds and your own data. Delete the guidance in italics.
 
-Group ID: <your group id>      Thresholds from data/params.json: min_depth = <...>, min_quality = <...>, top_k = <...>
+Group ID: G05      Thresholds from data/params.json: min_depth = 12, min_quality = 80, top_k = 5
 
 ## 1. Decomposition
 
 | Question | Our answer |
 |---|---|
-| Input | |
-| Output | |
-| Constraints (named thresholds, what happens at exactly the threshold) | |
-| Rule order and why the order matters | |
-| Out of scope | |
+| Input | Variant rows from `data/variants.csv` (each row is a dict with `variant`, `gene`, `chrom`, `pos`, `ref`, `alt`, `depth`, `quality`, `impact` arriving as strings) and `params` from `data/params.json` (`min_depth`, `min_quality`, `priority_genes`, `top_k`). |
+| Output | Per variant: `(decision, reason)` where `decision` is `"prioritize"`, `"review"`, or `"exclude"` and `reason` is a comma-free explanation string. Module outputs: triaged variant dicts, decision counts, non-excluded impact counts, alphabetical per-gene summary with mean depth, ranked top-k list, CSV text, and a plain-text report. |
+| Constraints (named thresholds, what happens at exactly the threshold) | Thresholds come from `params` (`min_depth`, `min_quality`, `priority_genes`, `top_k`) with no hardcoded numbers in rules. Boundaries are inclusive: `depth == min_depth` (12) and `quality == min_quality` (80) both pass QC. Gene symbols and impact labels are compared after `.strip()` and case folding. Reasons must not contain commas. Input lists and dicts are never modified. |
+| Rule order and why the order matters | Rules run strictly from Rule 1 to Rule 6, and the first matching rule decides. QC rules (`depth` first, then `quality`) run before gene/impact rules so low-confidence calls are excluded immediately even if they hit a priority gene with high impact; checking `depth` before `quality` ensures a variant failing both reports low `depth`. |
+| Out of scope | Real clinical variant classification, published clinical guidelines, real patient data, and external libraries (NumPy, pandas, or classes). |
 
 ## 2. Pseudocode or flowchart of classify_variant
 
-*Give either structured pseudocode (indentation, IF / ELSE, RETURN) or a flowchart (a picture file
-committed in docs/ and linked here, or a Mermaid block). Show all six rules.*
+### Pseudocode
+
+```text
+FUNCTION classify_variant(row, params):
+    SET depth = INT(row["depth"])
+    SET quality = INT(row["quality"])
+    SET gene = UPPER(STRIP(row["gene"]))
+    SET impact = LOWER(STRIP(row["impact"]))
+
+    SET min_depth = params["min_depth"]
+    SET min_quality = params["min_quality"]
+    SET priority_genes = SET of UPPER(STRIP(g)) for g in params["priority_genes"]
+    SET priority_impacts = {"high", "moderate"}
+
+    IF depth < min_depth THEN
+        RETURN ("exclude", "Rule 1: depth " + depth + " < min_depth " + min_depth)
+    ELSE IF quality < min_quality THEN
+        RETURN ("exclude", "Rule 2: quality " + quality + " < min_quality " + min_quality)
+    ELSE IF gene IN priority_genes AND impact IN priority_impacts THEN
+        RETURN ("prioritize", "Rule 3: priority gene " + gene + " with " + impact + " impact")
+    ELSE IF gene IN priority_genes THEN
+        RETURN ("review", "Rule 4: priority gene " + gene + " with " + impact + " impact")
+    ELSE IF impact IN priority_impacts THEN
+        RETURN ("review", "Rule 5: non-priority gene " + gene + " with " + impact + " impact")
+    ELSE
+        RETURN ("exclude", "Rule 6: non-priority gene " + gene + " with " + impact + " impact")
+    END IF
+END FUNCTION
+```
+
+### Flowchart
+
+```mermaid
+flowchart TD
+    Start([Start: classify_variant]) --> Parse[Convert depth & quality to int;<br>strip & normalize gene and impact]
+    Parse --> R1{Rule 1:<br>depth < min_depth?}
+    R1 -- Yes --> E1[Return 'exclude'<br>low depth]
+    R1 -- No --> R2{Rule 2:<br>quality < min_quality?}
+    R2 -- Yes --> E2[Return 'exclude'<br>low quality]
+    R2 -- No --> IsPrio{Is gene in<br>priority_genes?}
+    IsPrio -- Yes --> R3{Rule 3:<br>impact is high<br>or moderate?}
+    R3 -- Yes --> P3[Return 'prioritize'<br>priority gene + high/moderate]
+    R3 -- No --> Rev4[Rule 4: Return 'review'<br>priority gene + low/modifier]
+    IsPrio -- No --> R5{Rule 5:<br>impact is high<br>or moderate?}
+    R5 -- Yes --> Rev5[Return 'review'<br>non-priority gene + high/moderate]
+    R5 -- No --> E6[Rule 6: Return 'exclude'<br>non-priority gene + low/modifier]
+```
 
 ## 3. Hand trace
 
