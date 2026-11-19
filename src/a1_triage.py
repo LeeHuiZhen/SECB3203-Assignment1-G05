@@ -43,7 +43,30 @@ def classify_variant(row: dict, params: dict) -> tuple[str, str]:
     Gene symbols and impact labels are compared after strip() and case folding.
     depth, quality and pos may arrive as text.
     """
-    raise NotImplementedError("TODO: implement classify_variant")
+    depth = int(row["depth"])
+    quality = int(row["quality"])
+    gene = row["gene"].strip().upper()
+    impact = row["impact"].strip().lower()
+
+    min_depth = int(params["min_depth"])
+    min_quality = int(params["min_quality"])
+    priority_genes = {g.strip().upper() for g in params["priority_genes"]}
+
+    if depth < min_depth:
+        return ("exclude", f"Rule 1: depth {depth} < min_depth {min_depth}")
+    if quality < min_quality:
+        return ("exclude", f"Rule 2: quality {quality} < min_quality {min_quality}")
+
+    is_priority = gene in priority_genes
+    is_high_or_mod = impact in PRIORITY_IMPACTS
+
+    if is_priority and is_high_or_mod:
+        return ("prioritize", f"Rule 3: priority gene {gene} with {impact} impact")
+    if is_priority:
+        return ("review", f"Rule 4: priority gene {gene} with {impact} impact")
+    if is_high_or_mod:
+        return ("review", f"Rule 5: non-priority gene {gene} with {impact} impact")
+    return ("exclude", f"Rule 6: non-priority gene {gene} with {impact} impact")
 
 
 def triage(rows: list[dict], params: dict) -> list[dict]:
