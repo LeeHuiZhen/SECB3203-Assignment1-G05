@@ -10,7 +10,7 @@ Complete this file in the first week, commit it, and do not delete the headings.
 - Member 1: Lee Hui Zhen, A24CS0259, Designer & Core Rules Implementer (repo setup, decomposition/flowchart, classify_variant & triage)
 - Member 2: Tey Xin Yi, A24CS0201, Coordinator & Summaries Implementer & Linting/Log Reviewer (hand trace v1-v4, summary functions, ruff check & AI log)
 - Member 3: Tan Hui Shan, A24CS0197, Ranking Implementer & Documentation Lead (hand trace v5-v6 + 2 rows, rank_variants, ranking tests & README)
-- Member 4: Nur Syafiqah, A24CS0167, Export Implementer & QA Tester (test/work plan, CSV & report export, CLI output verification & final QA)
+- Member 4: Nur Syafiqah binti Abdul Malek, A24CS0167, Export Implementer & QA Tester (test/work plan, CSV & report export, CLI output verification & final QA)
 
 ## 2. Roles
 
@@ -48,4 +48,4 @@ every member signs the log and this contract.
 - Signed: Tey Xin Yi, A24CS0201, 18 Nov 2026
 - Signed: Lee Hui Zhen, A24CS0259, 19 Nov 2026
 - Signed: <full name>, <matric number>, <date>
-- Signed: <full name>, <matric number>, <date>
+- Signed: Nur Syafiqah binti Abdul Malek, A24CS0167, 19 Nov 2026
