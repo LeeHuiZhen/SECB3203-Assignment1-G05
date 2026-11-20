@@ -48,7 +48,6 @@
 - My change: Wrapped the long summary[gene] dictionary across multiple lines and removed trailing whitespace on blank lines.
 - Used in: src/a1_triage.py (gene_summary formatting)
 
-
 ## Entry 4
 
 - Date: 20 November 2026, 11:05 AM
@@ -71,7 +70,7 @@
 - My change: Wrapped sample dictionaries into lists, fixed the keys() assertion and expected dictionary values, and ran pytest using the virtual environment interpreter.
 - Used in: tests/test_a1_triage.py (test_summaries_empty_input, test_summaries_zero_counts, test_summaries_messy_text)
 
-## Entry 5
+## Entry 6
 
 - Date: 20 November 2026, 01:45 PM
 - Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
@@ -103,3 +102,36 @@
 - Verified by: Checked the summary against `docs/design.md` to ensure the thresholds (`min_depth = 12`, `min_quality = 80`, `top_k = 5`) and traced variant IDs matched accurately.
 - My change: Added the concise design summary and markdown link to `docs/design.md` under the `## Design` section of `README.md`.
 - Used in: README.md (Design)
+
+## Entry 9
+
+- Date: 20 November 2026, 10:15 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: explain
+- Prompt: for classify_variant, why need check depth and quality before priority_genes, and if depth == min_depth is pass or exclude?
+- Output: Explained that QC thresholds must be checked first so low-depth or low-quality variants are excluded immediately even in priority genes, and that boundaries are inclusive (`depth < min_depth` excludes, so `depth == 12` passes).
+- Verified by: Checked the six-rule table in the Assignment 1 brief and hand-traced rows v1 to v6 from `data/variants.csv` with `min_depth=12` and `min_quality=80`.
+- My change: Implemented the six rules in strict order using `<` for `min_depth` and `min_quality` in `docs/design.md` and `src/a1_triage.py`.
+- Used in: docs/design.md (Section 1 & 2), src/a1_triage.py (classify_variant)
+
+## Entry 10
+
+- Date: 20 November 2026, 11:30 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: hint
+- Prompt: how to convert depth and quality to int and normalize gene and impact safely if csv got space or capital letter, and in triage how to return new list without changing original rows?
+- Output: Explained converting `depth` and `quality` with `int()`, normalizing `gene` via `.strip().upper()` and `impact` via `.strip().lower()`, and unpacking each row into a new dictionary (`{**row, "decision": decision, "reason": reason}`) inside a new list in `triage`.
+- Verified by: Ran `python -m pytest` and `ruff check src` in PowerShell to confirm rules, type conversion, and input immutability passed.
+- My change: Added normalization in `classify_variant` and dictionary unpacking into a new list in `triage` without mutating the input rows or `params`.
+- Used in: src/a1_triage.py (classify_variant, triage)
+
+## Entry 11
+
+- Date: 20 November 2026, 03:30 PM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: tests-plan
+- Prompt: what normal and boundary test cases i should add in test_a1_triage.py for classify_variant and triage using our group params?
+- Output: Suggested testing all six rules with comma-free reasons, boundary values around `min_depth=12` (11, 12, 13) and `min_quality=80` (79, 80, 81), depth-before-quality rule precedence, whitespace/case normalization, and verifying `triage()` does not mutate input rows or `params`.
+- Verified by: Ran `python -m pytest` and `ruff check src tests` after adding the four test functions to `tests/test_a1_triage.py`.
+- My change: Wrote `test_classify_variant_all_six_rules`, `test_classify_variant_g05_boundaries`, `test_classify_variant_rule_order_and_messy_text`, and `test_triage_does_not_mutate_inputs` in `tests/test_a1_triage.py`.
+- Used in: tests/test_a1_triage.py (classify_variant and triage tests)
