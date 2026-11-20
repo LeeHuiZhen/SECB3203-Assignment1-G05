@@ -4,8 +4,8 @@
 
 - Course: SECB3203
 - Assessment: Assignment 1
-- Student name: Lim Hui Zhen, Tey Xin Yi, Tan Hui Shan, Nur Syafiqah
-- Matric no: 
+- Student name: Lee Hui Zhen, Tey Xin Yi, Tan Hui Shan, Nur Syafiqah
+- Matric no: A24CS0259, A24CS0201, A24CS0197, A24CS0167
 - Group ID: G05
 - AI level: 1
 - Tools cited: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
@@ -70,3 +70,36 @@
 - Verified by: Executed .\.venv\Scripts\python.exe -m pytest tests/test_a1_triage.py -v in PowerShell and confirmed all tests passed.
 - My change: Wrapped sample dictionaries into lists, fixed the keys() assertion and expected dictionary values, and ran pytest using the virtual environment interpreter.
 - Used in: tests/test_a1_triage.py (test_summaries_empty_input, test_summaries_zero_counts, test_summaries_messy_text)
+
+## Entry 5
+
+- Date: 20 November 2026, 01:45 PM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: hint
+- Prompt: The json file listed top_k=5, any term or keyword I need to add for function rank_variants() to ensure variants are not excluded, best first, at most k?
+- Output: Clarified that `[:k]` must use in `rank_variants()` so the function dynamically slices the sorted list according to the runtime `top_k` parameter read from `data/params.json`, while filtering out `"exclude"` decisions and ordering best-first via `sorted()`.
+- Verified by: Checked the `rank_variants` docstring in `src/a1_triage.py` and verified `top_k = 5` in `data/params.json`.
+- My change: Retained `[:k]` at the end of `rank_variants()` alongside the `"exclude"` filter and 5-level `sorted()` key, then verified dynamic slicing with `pytest`.
+- Used in: src/a1_triage.py (rank_variants)
+
+## Entry 7
+
+- Date: 20 November 2026, 02:00 PM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: tests-plan
+- Prompt: How many sample variants I need to create here? Can I just take the data from the variants.csv given?
+- Output: Explained that two sample variants from `data/variants.csv` (such as `v28`) are sufficient when formatted as minimal dictionaries containing only the keys used by `rank_variants()` (`decision`, `impact`, `quality`, `depth`, `pos`), wrapped in a list rather than a tuple, and used to test quality tie-breakers, `k = 0`, oversized `k`, and `pytest.raises(ValueError)` for negative `k`.
+- Verified by: Executed `pytest tests/test_a1_triage.py` locally and confirmed all ranking and boundary tests passed.
+- My change: Defined separate mock variant dictionaries (`sample1`, `sample2`) in `tests/test_a1_triage.py` to test tie-breaking, zero/large `k` boundaries, and negative `k` error raising.
+- Used in: tests/test_a1_triage.py (test_rank_variants_quality_tiebreaker, test_rank_variants_boundaries)
+
+## Entry 8
+
+- Date: 20 November 2026, 02:20 PM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: docs
+- Prompt: Review our design.md, summarize it in few sentences
+- Output: Summarized `docs/design.md` into a concise overview covering system decomposition, the six-rule `classify_variant` pseudocode and flowchart, manual hand traces (`v1`–`v6`, `v8`, `v25`), and the test/work plan for the Design section of `README.md`.
+- Verified by: Checked the summary against `docs/design.md` to ensure the thresholds (`min_depth = 12`, `min_quality = 80`, `top_k = 5`) and traced variant IDs matched accurately.
+- My change: Added the concise design summary and markdown link to `docs/design.md` under the `## Design` section of `README.md`.
+- Used in: README.md (Design)
