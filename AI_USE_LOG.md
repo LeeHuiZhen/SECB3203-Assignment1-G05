@@ -157,3 +157,11 @@
 - Verified by: Compared the completed sections with the assignment requirements and reviewed the markdown preview
 - My change: Prepared the test plan and work plan for the group, including testing categories, assigned responsibilities, development sequence, and collaboration activities
 - Used in: docs/design.md (Sections 4 and 5)
+
+
+## Group signatures
+
+- Signed: Lee Hui Zhen, A24CS0259, 20 Nov 2026
+- 
+- 
+- 
