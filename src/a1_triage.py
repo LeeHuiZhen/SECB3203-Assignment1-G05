@@ -5,6 +5,7 @@ reason for every decision and produces summaries, a ranked top-k list, a CSV tex
 and a short text report. Nothing here is clinical advice.
 """
 import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -178,7 +179,16 @@ def results_to_csv(results: list[dict]) -> str:
 
     Every line ends with a newline. Reason text contains no commas, so no quoting is needed.
     """
-    raise NotImplementedError("TODO: implement results_to_csv")
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(CSV_COLUMNS)
+
+    for row in results:
+        values = []
+        for column in CSV_COLUMNS:
+            values.append(row[column])
+        writer.writerow(values)
+    return output.getvalue()
 
 
 def build_report(results: list[dict], params: dict) -> str:
