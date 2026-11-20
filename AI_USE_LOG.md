@@ -4,8 +4,8 @@
 
 - Course: SECB3203
 - Assessment: Assignment 1
-- Student name: Lim Hui Zhen, Tey Xin Yi, Tan Hui Shan, Nur Syafiqah
-- Matric no: 
+- Student name: Lee Hui Zhen, Tey Xin Yi, Tan Hui Shan, Nur Syafiqah
+- Matric no: A24CS0259, A24CS0201, A24CS0197, A24CS0167
 - Group ID: G05
 - AI level: 1
 - Tools cited: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
