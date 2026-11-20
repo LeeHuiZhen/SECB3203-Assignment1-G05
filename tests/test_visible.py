@@ -8,7 +8,7 @@ from a1_triage import (
     triage,
 )
 
-PARAMS = {"min_depth": 10, "min_quality": 80, "priority_genes": ["BRCA1", "TP53"], "top_k": 3}
+PARAMS = {"min_depth": 12, "min_quality": 80, "priority_genes": ["BRCA1","MLH1", "TP53",  "KRAS", "APC"], "top_k": 5}
 
 
 def make_row(variant="v1", gene="BRCA1", depth=40, quality=95, impact="high", pos=1000):
