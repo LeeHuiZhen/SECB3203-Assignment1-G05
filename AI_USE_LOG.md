@@ -47,4 +47,26 @@
 - Verified by: Ran python -m ruff check src --fix and python -m pytest -v in PowerShell.
 - My change: Wrapped the long summary[gene] dictionary across multiple lines and removed trailing whitespace on blank lines.
 - Used in: src/a1_triage.py (gene_summary formatting)
-<!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->
+
+
+## Entry 4
+
+- Date: 20 November 2026, 11:05 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: tests-plan
+- Prompt: Guide me how to write tests for Messy text (.strip(), .lower()), zero-count & empty input tests, do not give me answers.
+- Output: Explained how to structure three pytest test functions in tests/test_a1_triage.py covering empty list inputs, zero-count preservation with excluded-variant filtering in impact_counts, and case/whitespace normalization in gene_summary.
+- Verified by: Read the function specifications in src/a1_triage.py and ran pytest on the new test functions.
+- My change: Wrote test_summaries_empty_input, test_summaries_zero_counts, and test_summaries_messy_text in tests/test_a1_triage.py myself using custom sample dictionaries.
+- Used in: tests/test_a1_triage.py (test_summaries_empty_input, test_summaries_zero_counts, test_summaries_messy_text)
+
+## Entry 5
+
+- Date: 20 November 2026, 11:15 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: debug
+- Prompt: help me check whether my pytest functions are correct, and after i command powershell to execute my file it write there's no module named pytest, why and how to fix it
+- Output: Explained how to invoke pytest using the virtual environment (.venv\Scripts\python.exe -m pytest) and identified test bugs including calling .keys() on results_to_csv instead of the returned dict, passing two dict arguments instead of a list, and mismatched expected counts in test_summaries_messy_text.
+- Verified by: Executed .\.venv\Scripts\python.exe -m pytest tests/test_a1_triage.py -v in PowerShell and confirmed all tests passed.
+- My change: Wrapped sample dictionaries into lists, fixed the keys() assertion and expected dictionary values, and ran pytest using the virtual environment interpreter.
+- Used in: tests/test_a1_triage.py (test_summaries_empty_input, test_summaries_zero_counts, test_summaries_messy_text)
