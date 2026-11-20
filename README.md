@@ -48,9 +48,11 @@ See [docs/design.md] for our system decomposition, the six-rule `classify_varian
 
 ## Limitations
 
-- **Synthetic data only:** All input variants in `data/variants.csv` are synthetic teaching data, so this service is strictly for educational use and cannot be used for real clinical diagnosis or medical decisions.
-- **Simplified classification rules:** Triage decisions rely solely on read `depth`, `quality`, predicted `impact` labels, and a static `priority_genes` list, without accounting for population allele frequencies, clinical databases (such as ClinVar), or zygosity.
-- **Fixed linear rule order:** The six rules evaluate sequentially and stop at the first match (`depth` before `quality`, and quality control before gene/impact), meaning a high-impact variant in a priority gene is immediately excluded if it falls slightly below `min_depth` (12) or `min_quality` (80).
+- **Synthetic data only:** The system uses synthetic variant data created for educational purposes. Therefore, its results do not represent real genetic cases and must not be used for clinical diagnosis or medical decision-making.
+- **Simplified classification criteria:** The classification process relies on read depth, quality scores, predicted impact levels, and a predefined list of priority genes. It does not consider other important genetic factors, such as population allele frequencies, zygosity, inheritance patterns, or information from clinical databases such as ClinVar.
+- **Fixed rule-based approach:** The system applies six predefined classification rules in a specific sequence and stops when the first matching rule is found. It does not use machine learning or adapt its decisions based on new data.
+- **Static configuration parameters:** The system uses thresholds and priority genes provided in the JSON configuration file. It does not automatically update these values based on new research, clinical guidelines, or changing genetic information.
+- **Limited input validation:** The system expects input files to follow the specified CSV structure and JSON parameter format. Unexpected or incorrectly formatted input data may cause errors or prevent successful processing.
 
 ## Who did what
 
