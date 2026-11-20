@@ -198,7 +198,36 @@ def build_report(results: list[dict], params: dict) -> str:
     'Variants: N', one 'decision: count' line per decision, a blank line,
     'Top K variants' and then 'rank. variant | gene | impact | decision' lines.
     """
-    raise NotImplementedError("TODO: implement build_report")
+    counts = decision_counts(results)
+
+    min_depth = params["min_depth"]
+    min_quality = params["min_quality"]
+    priority_genes = ", ".join(params["priority_genes"])
+    top_k = params["top_k"]
+    ranked = rank_variants(results, top_k)
+
+    lines = [
+        "Variant triage report (synthetic teaching data)",
+        f"Thresholds: min_depth={min_depth} min_quality={min_quality}",
+        f"Priority genes: {priority_genes}",
+        f"Variants: {len(results)}",
+        f"prioritize: {counts['prioritize']}",
+        f"review: {counts['review']}",
+        f"exclude: {counts['exclude']}",
+        "",
+        f"Top {top_k} variants"
+    ]
+
+    for number, row in enumerate(ranked, start=1):
+        line = (
+            f"{number}. {row['variant']} | "
+            f"{row['gene']} | "
+            f"{row['impact']} | "
+            f"{row['decision']}"
+        )
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
 
 
 def main(argv: list[str] | None = None) -> int:
