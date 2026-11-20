@@ -82,9 +82,70 @@ flowchart TD
 
 ## 4. Test plan
 
-*List the cases you will test: normal, boundary (exactly at YOUR thresholds, one below, one above), invalid or
-awkward input (empty list, k = 0, k larger than the data, messy text). One line per case.*
+The following test cases are prepared to verify the correctness of the program. They cover normal inputs, boundary conditions, invalid inputs, and integration testing.
+
+| Test Case | Input / Condition | Expected Result |
+|---|---|---|
+| Normal classification | BRCA1, depth 30, quality 95, high impact | prioritize |
+| Priority gene with low impact | BRCA1, depth 30, quality 95, low impact | review |
+| Non-priority gene with high impact | CFTR, depth 30, quality 95, high impact | review |
+| Non-priority gene with low impact | PTEN, depth 30, quality 95, modifier impact | exclude |
+| Minimum depth boundary | Depth = 12, other conditions valid | Passes depth check |
+| Depth below threshold | Depth = 11 | exclude |
+| Depth above threshold | Depth = 13, other conditions valid | Passes depth check |
+| Minimum quality boundary | Quality = 80, other conditions valid | Passes quality check |
+| Quality below threshold | Quality = 79 | exclude |
+| Empty input | Empty result list | Returns appropriate empty results |
+| Negative k | k = -1 | Raises ValueError |
+| Zero k | k = 0 | Returns an empty list |
+| k larger than input | k exceeds number of variants | Returns all available variants |
+| Messy text input | Extra spaces or inconsistent letter cases | Normalizes values where applicable |
+| CSV export | Pass results to results_to_csv() | Generates required CSV header and data rows |
+| Report generation | Pass results and parameters to build_report() | Generates report with thresholds, counts, and top-k variants |
+| End-to-end execution | Run application with provided CSV and JSON files | Generates triage.csv and report.txt |
+
+| Verification | Command / Method | Expected Result |
+|---|---|---|
+| Automated testing | python -m pytest | All tests pass |
+| Source-code checking | python -m ruff check src | No Ruff errors |
+| Application execution | python src/a1_triage.py data/variants.csv data/params.json results | Application runs successfully |
+| Output verification | Inspect results/triage.csv and results/report.txt | Both files contain expected output |
+
 
 ## 5. Work plan
 
-*Who builds which function, in which order, and how you will review each other's code.*
+The project is divided among four group members according to their assigned responsibilities. Each member implements and tests their assigned functions before integration.
+
+### 5.1 Division of Responsibilities
+
+| Member | Assigned Functions | Responsibilities | Verification |
+|---|---|---|---|
+| Lee Hui Zhen | classify_variant(), triage() | Implement classification rules and process variant records by attaching decisions and reasons. | Verify rule order, threshold conditions, and classification results. |
+| Tey Xin Yi | decision_counts(), impact_counts(), gene_summary() | Generate decision counts, impact counts, and gene-based summaries. | Check summary values, gene grouping, alphabetical order, and mean depth. |
+| Tan Hui Shan | rank_variants() | Rank variants and return the requested top-k results. | Check ranking order, tie handling, zero k, negative k, and k larger than input size. |
+| Nur Syafiqah | results_to_csv(), build_report() | Export variant results into CSV format and generate the text-based report. Perform output verification and quality assurance. | Check CSV headers and rows, report contents, generated files, and end-to-end execution. |
+
+### 5.2 Development Schedule
+
+| Step | Activity | Description |
+|---|---|---|
+| 1 | Requirement analysis | Review assignment instructions, input data, and parameter settings. |
+| 2 | Task allocation | Divide functions and responsibilities among the four members. |
+| 3 | Design preparation | Prepare program decomposition, pseudocode, hand tracing, and test plan. |
+| 4 | Function implementation | Each member implements their assigned functions. |
+| 5 | Individual testing | Test functions using normal, boundary, invalid, and awkward inputs. |
+| 6 | Code integration | Combine the completed functions into the main application. |
+| 7 | Automated testing | Run the complete test suite and resolve test failures. |
+| 8 | Code quality checking | Run Ruff to identify and resolve source-code issues. |
+| 9 | Output verification | Execute the application and inspect the generated CSV and report files. |
+| 10 | Final review | Check documentation, README, AI-use log, Git repository, and submission files. |
+
+### 5.3 Collaboration and Code Review
+
+| Activity | Description |
+|---|---|
+| Code review | Members review one another's implementations against the assignment requirements. |
+| Testing | Members compare actual results with expected outputs and report issues. |
+| Git collaboration | Each member commits their completed work to the shared Git repository. |
+| Integration review | The group verifies that all functions work together correctly. |
+| Final verification | The group checks the complete application and submission materials before submission. |
