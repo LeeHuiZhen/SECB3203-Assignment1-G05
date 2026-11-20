@@ -1,6 +1,6 @@
 # AI USE LOG
 
-<!-- SECB3203 prompt log. Policy: PROPOSED - for approval by the SECB3203 course team before circulation to students. Fill in, then run: python tools/check_ai_log.py AI_USE_LOG.md --assessment <key> -->
+
 
 - Course: SECB3203
 - Assessment: Assignment 1
