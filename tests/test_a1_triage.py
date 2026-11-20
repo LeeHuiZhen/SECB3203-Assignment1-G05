@@ -12,6 +12,8 @@ from a1_triage import (
     triage,
 )
 
+EXPECTED_LINE_COUNT = 2
+
 G05_PARAMS = {
     "min_depth": 12,
     "min_quality": 80,
@@ -105,7 +107,15 @@ def test_summaries_zero_counts():
     rows = [sample1, sample2]
     assert decision_counts(rows) == {"prioritize": 0, "review": 0, "exclude": 2}
     assert impact_counts(rows) == {"high": 0, "moderate": 0, "low": 0, "modifier": 0}
-    assert gene_summary(rows) == {"TP53": {"total": 2, "prioritize": 0, "review": 0, "exclude": 2, "mean_depth": 20.0}}
+    assert gene_summary(rows) == {
+        "TP53": {
+            "total": 2,
+            "prioritize": 0,
+            "review": 0,
+            "exclude": 2,
+            "mean_depth": 20.0,
+        }
+    }
 
 
 def test_summaries_messy_text():
@@ -114,7 +124,15 @@ def test_summaries_messy_text():
     rows = [sample1, sample2]
     assert decision_counts(rows) == {"prioritize": 1, "review": 1, "exclude": 0}
     assert impact_counts(rows) == {"high": 1, "moderate": 1, "low": 0, "modifier": 0}
-    assert gene_summary(rows) == {"BRCA1": {"total": 2, "prioritize": 1, "review": 1, "exclude": 0, "mean_depth": 12.5}}
+    assert gene_summary(rows) == {
+        "BRCA1": {
+            "total": 2,
+            "prioritize": 1,
+            "review": 1,
+            "exclude": 0,
+            "mean_depth": 12.5,
+        }
+    }
 
 
 def test_rank_variants_invalid_input():
@@ -152,7 +170,7 @@ def test_results_to_csv_content():
     lines = csv_text.splitlines()
 
     assert lines[0] == ",".join(CSV_COLUMNS)
-    assert len(lines) == 2
+    assert len(lines) == EXPECTED_LINE_COUNT
     assert lines[1].startswith("v01,BRCA1,17,43044295")
 
 
