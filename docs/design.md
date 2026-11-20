@@ -75,8 +75,10 @@ flowchart TD
 | v2 |KRAS |10 |90 |high |Rule 1 |Exclude |depth 10 < min_depth 12 |
 | v3 |ATM |11 |90 |moderate |Rule 1 |Exclude |depth 11 < min_depth 12 |
 | v4 |PTEN |30 |79 |high |Rule 2 |Exclude |quality 79 < min_quality 80 |
-| v5 | | | | | | | |
-| v6 | | | | | | | |
+| v5 |CFTR |30  |80  |high |Rule 5 |Review |non-priority gene CFTR with impact high |
+| v6 |PTEN |30 |81 |modifier |Rule 6 |Exclude |non-priority gene PTEN with impact modifier |
+| v8 |BRCA1 |25 |100 |low |Rule 4 |review |priority gene BRCA1 with impact low |
+| v25 |TP53 |27 |100 |high |Rule 3 |prioritize |priority gene TP53 with impact high |
 
 ## 4. Test plan
 

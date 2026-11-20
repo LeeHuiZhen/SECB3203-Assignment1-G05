@@ -32,3 +32,18 @@ def test_summaries_messy_text():
     assert decision_counts(rows) == {"prioritize": 1, "review": 1, "exclude": 0}
     assert impact_counts(rows) == {"high": 1, "moderate": 1, "low": 0, "modifier": 0}
     assert gene_summary(rows) == {"BRCA1": {"total": 2, "prioritize": 1, "review": 1, "exclude": 0, "mean_depth": 12.5}}
+
+def test_rank_variants_invalid_input():
+    sample1 = {"decision": "review", "impact": "low", "quality": "95", "depth": "31", "pos": "85849005"}
+    sample2 = {"decision": "review", "impact": "low", "quality": "95", "depth": "31", "pos": "85849006"}
+    rows = [sample1, sample2]
+    with pytest.raises(ValueError):
+        rank_variants(rows, -1)
+    
+def test_rank_variants():
+    sample1 = {"decision": "review", "impact": "low", "quality": "95", "depth": "31", "pos": "85849005"}
+    sample2 = {"decision": "review", "impact": "low", "quality": "95", "depth": "31", "pos": "85849006"}
+    rows = [sample1, sample2]
+    assert rank_variants(rows, 0) == []
+    assert rank_variants(rows, 2) == [sample1, sample2]
+    assert rank_variants(rows, 10) == [sample1, sample2]

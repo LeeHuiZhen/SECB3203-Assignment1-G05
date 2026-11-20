@@ -47,5 +47,5 @@ every member signs the log and this contract.
 
 - Signed: Tey Xin Yi, A24CS0201, 18 Nov 2026
 - Signed: Lee Hui Zhen, A24CS0259, 19 Nov 2026
-- Signed: <full name>, <matric number>, <date>
+- Signed: Tan Hui Shan, A24CS0197, 20 Nov 2026
 - Signed: Nur Syafiqah binti Abdul Malek, A24CS0167, 19 Nov 2026
