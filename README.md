@@ -22,7 +22,9 @@ pip install -r requirements.txt
 
 ## Run
 
+```
 python src/a1_triage.py data/variants.csv data/params.json results
+```
 Running this command generates two files in the results/ folder: triage.csv and report.txt
 
 ## Test and lint
@@ -44,7 +46,7 @@ They are read at run time and passed to the functions; they are not typed into t
 
 ## Design
 
-See [docs/design.md] for our system decomposition, the six-rule `classify_variant` pseudocode and flowchart, and a manual hand trace of sample variants (`v1`–`v6`, `v8`, `v25`). It also outlines our boundary and edge-case test plan alongside our group's implementation and code-review workflow.
+See [docs/design.md](docs/design.md) for our system decomposition, the six-rule `classify_variant` pseudocode and flowchart, and a manual hand trace of sample variants (`v1`–`v6`, `v8`, `v25`). It also outlines our boundary and edge-case test plan alongside our group's implementation and code-review workflow.
 
 ## Limitations
 
@@ -65,4 +67,4 @@ See [docs/design.md] for our system decomposition, the six-rule `classify_varian
 
 ## AI use
 
-Our group used AI to assist with this assignment; see our detailed prompts and usage in AI_USE_LOG.md.
+Our group used AI to assist with this assignment; see our detailed prompts and usage in [AI_USE_LOG.md](AI_USE_LOG.md).
