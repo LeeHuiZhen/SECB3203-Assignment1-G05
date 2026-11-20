@@ -149,7 +149,7 @@ def test_rank_variants():
     rows = [sample1, sample2]
     assert rank_variants(rows, 0) == []
     assert rank_variants(rows, 2) == [sample1, sample2]
-    assert rank_variants(rows, 10) == [sample1, sample2]
+    assert rank_variants(rows, 5) == [sample1, sample2]
 
 
 def test_results_to_csv_content():

@@ -36,10 +36,7 @@ ruff check src
 
 ## Our parameters
 
-Our thresholds, priority genes and top_k are in data/params.json (
-  "min_depth": 12,
-  "min_quality": 80,
-  "priority_genes": [ "BRCA1", "MLH1", "TP53", "KRAS", "APC"
+Our thresholds, priority genes and top_k are in data/params.json ("min_depth": 12, "min_quality": 80 "priority_genes": [ "BRCA1", "MLH1", "TP53", "KRAS", "APC"
   ],
   "top_k": 5).
 They are read at run time and passed to the functions; they are not typed into the rules.
