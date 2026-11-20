@@ -155,7 +155,22 @@ def rank_variants(results: list[dict], k: int) -> list[dict]:
     Raises:
         ValueError: if k is negative.
     """
-    raise NotImplementedError("TODO: implement rank_variants")
+    if k < 0:
+        raise ValueError("k must be non-negative")
+
+    decision_rank = {dec: i for i, dec in enumerate(DECISIONS)}
+    impact_rank = {imp: i for i, imp in enumerate(IMPACT_ORDER)}
+
+    return sorted(
+        (row for row in results if row["decision"].strip().lower() != "exclude"),
+        key=lambda row: (
+            decision_rank.get(row["decision"].strip().lower(), len(decision_rank)),
+            impact_rank.get(row["impact"].strip().lower(), len(impact_rank)),
+            -int(row["quality"]),
+            -int(row["depth"]),
+            int(row["pos"]),
+        ),
+    )[:k]
 
 
 def results_to_csv(results: list[dict]) -> str:
