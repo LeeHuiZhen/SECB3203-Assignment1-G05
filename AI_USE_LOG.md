@@ -8,7 +8,7 @@
 - Matric no: A24CS0259, A24CS0201, A24CS0197, A24CS0167
 - Group ID: G05
 - AI level: 1
-- Tools cited: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Tools cited: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com; OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
 
 ## Declaration (tick exactly one)
 
@@ -47,7 +47,6 @@
 - Verified by: Ran python -m ruff check src --fix and python -m pytest -v in PowerShell.
 - My change: Wrapped the long summary[gene] dictionary across multiple lines and removed trailing whitespace on blank lines.
 - Used in: src/a1_triage.py (gene_summary formatting)
-
 
 ## Entry 4
 
@@ -106,6 +105,28 @@
 
 ## Entry 9
 
+- Date: 20 November 2026, 10:15 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: explain
+- Prompt: for classify_variant, why need check depth and quality before priority_genes, and if depth == min_depth is pass or exclude?
+- Output: Explained that QC thresholds must be checked first so low-depth or low-quality variants are excluded immediately even in priority genes, and that boundaries are inclusive (depth < min_depth excludes, so depth == 12 passes).
+- Verified by: Checked the six-rule table in the Assignment 1 brief and hand-traced rows v1 to v6 from data/variants.csv with min_depth=12 and min_quality=80.
+- My change: Implemented the six rules in strict order using < for min_depth and min_quality in docs/design.md and src/a1_triage.py.
+- Used in: docs/design.md (Section 1 & 2), src/a1_triage.py (classify_variant)
+
+## Entry 10
+
+- Date: 20 November 2026, 11:30 AM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: hint
+- Prompt: how to convert depth and quality to int and normalize gene and impact safely if csv got space or capital letter, and in triage how to return new list without changing original rows?
+- Output: Explained converting depth and quality with int(), normalizing gene via .strip().upper() and impact via .strip().lower(), and unpacking each row into a new dictionary ({**row, "decision": decision, "reason": reason}) inside a new list in triage.
+- Verified by: Ran python -m pytest and ruff check src in PowerShell to confirm rules, type conversion, and input immutability passed.
+- My change: Added normalization in classify_variant and dictionary unpacking into a new list in triage without mutating the input rows or params.
+- Used in: src/a1_triage.py (classify_variant, triage)
+
+## Entry 11
+
 - Date: 20 November 2026, 03:00 PM
 - Tool: OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
 - Purpose: hint
@@ -115,7 +136,18 @@
 - My change: Implemented results_to_csv() and build_report() according to the required output specifications and verified their integration with the main application
 - Used in: src/a1_triage.py (results_to_csv, build_report)
 
-## Entry 11
+## Entry 12
+
+- Date: 20 November 2026, 03:30 PM
+- Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
+- Purpose: tests-plan
+- Prompt: what normal and boundary test cases i should add in test_a1_triage.py for classify_variant and triage using our group params?
+- Output: Suggested testing all six rules with comma-free reasons, boundary values around min_depth=12 (11, 12, 13) and min_quality=80 (79, 80, 81), depth-before-quality rule precedence, whitespace/case normalization, and verifying triage() does not mutate input rows or params.
+- Verified by: Ran python -m pytest and ruff check src tests after adding the four test functions to tests/test_a1_triage.py.
+- My change: Wrote test_classify_variant_all_six_rules, test_classify_variant_g05_boundaries, test_classify_variant_rule_order_and_messy_text, and test_triage_does_not_mutate_inputs in tests/test_a1_triage.py.
+- Used in: tests/test_a1_triage.py (classify_variant and triage tests)
+
+## Entry 13
 
 - Date: 20 November 2026, 03:50 PM
 - Tool: OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
