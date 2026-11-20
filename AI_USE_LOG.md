@@ -71,7 +71,7 @@
 - My change: Wrapped sample dictionaries into lists, fixed the keys() assertion and expected dictionary values, and ran pytest using the virtual environment interpreter.
 - Used in: tests/test_a1_triage.py (test_summaries_empty_input, test_summaries_zero_counts, test_summaries_messy_text)
 
-## Entry 5
+## Entry 6
 
 - Date: 20 November 2026, 01:45 PM
 - Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
@@ -103,3 +103,25 @@
 - Verified by: Checked the summary against `docs/design.md` to ensure the thresholds (`min_depth = 12`, `min_quality = 80`, `top_k = 5`) and traced variant IDs matched accurately.
 - My change: Added the concise design summary and markdown link to `docs/design.md` under the `## Design` section of `README.md`.
 - Used in: README.md (Design)
+
+## Entry 9
+
+- Date: 20 November 2026, 03:00 PM
+- Tool: OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
+- Purpose: hint
+- Prompt: what should i consider when converting a list of processed variant dictionaries into CSV output? Explain how the CSV header, column order, row formatting, and report parameters should be handled according to the assignment specifications
+- Output: Explained the relationship between the CSV column definitions and variant dictionary fields, the importance of maintaining the required column order, and the report components that should be generated using the supplied parameters
+- Verified by: Executed the application using the provided CSV and JSON input files and inspected the generated triage.csv and report.txt
+- My change: Implemented results_to_csv() and build_report() according to the required output specifications and verified their integration with the main application
+- Used in: src/a1_triage.py (results_to_csv, build_report)
+
+## Entry 11
+
+- Date: 20 November 2026, 03:50 PM
+- Tool: OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
+- Purpose: explanation
+- Prompt: what is the difference between a test plan and a work plan in software development documentation? Explain what information should be included in each section and how test scenarios, member responsibilities, and development activities can be organised clearly
+- Output: Explained the purpose of each section and suggested organising test cases, expected results, member responsibilities, verification methods, and development activities into structured markdown tables
+- Verified by: Compared the completed sections with the assignment requirements and reviewed the markdown preview
+- My change: Prepared the test plan and work plan for the group, including testing categories, assigned responsibilities, development sequence, and collaboration activities
+- Used in: docs/design.md (Sections 4 and 5)
