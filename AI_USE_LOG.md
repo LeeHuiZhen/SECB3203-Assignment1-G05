@@ -96,7 +96,7 @@
 
 - Date: 20 November 2026, 02:20 PM
 - Tool: Google (2026). Gemini. Retrieved 20 November 2026 from https://gemini.google.com
-- Purpose: docs
+- Purpose: other
 - Prompt: Review our design.md, summarize it in few sentences
 - Output: Summarized `docs/design.md` into a concise overview covering system decomposition, the six-rule `classify_variant` pseudocode and flowchart, manual hand traces (`v1`–`v6`, `v8`, `v25`), and the test/work plan for the Design section of `README.md`.
 - Verified by: Checked the summary against `docs/design.md` to ensure the thresholds (`min_depth = 12`, `min_quality = 80`, `top_k = 5`) and traced variant IDs matched accurately.
@@ -151,7 +151,7 @@
 
 - Date: 20 November 2026, 03:50 PM
 - Tool: OpenAI (2026). ChatGPT. Retrieved 20 November 2026 from https://chatgpt.com
-- Purpose: explanation
+- Purpose: explain
 - Prompt: what is the difference between a test plan and a work plan in software development documentation? Explain what information should be included in each section and how test scenarios, member responsibilities, and development activities can be organised clearly
 - Output: Explained the purpose of each section and suggested organising test cases, expected results, member responsibilities, verification methods, and development activities into structured markdown tables
 - Verified by: Compared the completed sections with the assignment requirements and reviewed the markdown preview
