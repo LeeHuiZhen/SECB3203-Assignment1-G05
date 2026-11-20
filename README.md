@@ -57,7 +57,7 @@ See [docs/design.md](docs/design.md) for our system decomposition, the six-rule 
 |---|---|---|
 | Lee Hui Zhen | Implemented `classify_variant()` & `triage()` in `src/a1_triage.py`, normal/boundary tests in `tests/test_a1_triage.py`, Parts 1 & 2 (decomposition, pseudocode, flowchart) in `docs/design.md`, and repo/contract setup (`GROUP_CONTRACT.md`). | 12 |
 | Tey Xin Yi | Implemented `decision_counts()`, `impact_counts()`, & `gene_summary()` in `src/a1_triage.py`, messy-text/empty/zero-count tests in `tests/test_a1_triage.py`, Part 3 Batch A hand-trace (`v1`–`v4`) in `docs/design.md` and `AI_USE_LOG.md` | 6 |
-| Tan Hui Shan | Implemented `rank_variants()` in `src/a1_triage.py`, tie-breaker/boundary/`ValueError` tests in `tests/test_a1_triage.py`, Part 3 Batch B hand-trace (`v5`–`v6` + 2 extra rows) in `docs/design.md`, and `README.md` setup/run/parameter sections. | 8 |
+| Tan Hui Shan | Implemented `rank_variants()` in `src/a1_triage.py`, tie-breaker/boundary/`ValueError` tests in `tests/test_a1_triage.py`, Part 3 Batch B hand-trace (`v5`–`v6` + 2 extra rows) in `docs/design.md`, and `README.md` setup/run/parameter sections. | 10 |
 | Nur Syafiqah |Implemented `results_to_csv()` & `build_report()` in `src/a1_triage.py`, output format & end-to-end CLI tests in `tests/test_a1_triage.py`, Parts 4 & 5 (test plan & work plan) in `docs/design.md`, and `README.md` limitations/final verification. | 10 |
 
 ## AI use
