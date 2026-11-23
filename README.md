@@ -7,6 +7,7 @@
 
 - Group ID: G05
 - Members: Tey Xin Yi (A24CS0201), Tan Hui Shan (A24CS0197), Lee Hui Zhen (A24CS0259), Nur Syafiqah (A24CS0167)
+- GitHub Link: https://github.com/LeeHuiZhen/SECB3203-Assignment1-G05
 
 ## What this project does
 
